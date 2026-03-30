@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Fav from "./components/fav";
+import Link from "next/link";
+import Aside from "./components/Aside";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +22,22 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <div className="back"> </div>
+        <div className="main">
+          <Aside/>
+           {children}
+        </div>
+        <Fav/>
+        <svg style={{ display: "none" }}>
+          <filter id="glass-distortion">
+            <feTurbulence type="fractalNoise" baseFrequency="0.007 0.007" numOctaves="1" seed="5" result="turbulence" />
+            <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
+            <feDisplacementMap in="SourceGraphic" in2="softMap" scale="250" />
+          </filter>
+        </svg>
+      </body>
+
     </html>
   );
 }

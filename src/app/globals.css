@@ -1,49 +1,197 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+:root{
+  --back: rgba(245, 245, 245, 0.12);
+  --back2: rgb(28, 2, 15);
+  --color:rgb(255, 255, 255);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+*{
+  box-sizing: border-box;
+  font-family: "Poiret One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  transition: .2s;
+}
+a{
+  text-decoration: none;
+  color: inherit;
+}
+body{
+  margin: 0px ;
+  padding: 0px;
+  min-height: 100vh;
+  background-image: linear-gradient(135deg, rgb(5, 27, 24), rgb(1, 1, 35));
+  color:  var(--color);
+}
+.back{
+  position: fixed;
+  z-index: -1;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  background-image: url("/evie-s-kBzQNk9AgOg-unsplash.jpg");
+  filter: blur(375px)  hue-rotate(170deg);
+  background-size:cover;
+}
+.favorite-wallpapers{
+  border-radius: 100px 100px 0px 0px ;
+  border-bottom: none;
+  position: fixed;
+  z-index: 1;
+  width: 70%;
+  height: 50vh;
+  height: 40px;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: .3s;
+  background-color:var(--back);
+    backdrop-filter:url(#glass-distortion) blur(4px);
+    box-shadow: 10px 10px 40px rgba(255, 255, 255, 0.241),-10px -10px 30px rgba(0, 0, 0, 0.233);
+    border: solid 1px rgba(255, 255, 255, 0.305);
+  &:hover{
+    height: 400px;
   }
 }
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
+.main{
   display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  gap: 10px;
+  aside{
+    border: dotted 1px rgba(255, 255, 255, 0.433);
+    border-radius: 0px  0px 30px 0px;
+    border-left: none;    
+    border-top: none;   
+    padding:12px;
+    backdrop-filter: url(#glass-distortion);
+    height: fit-content;
+    .card{
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      .titel{
+        width: 0px;
+        overflow: hidden;
+        transition: .3s;
+      }
+      .true{
+        width: 100px;
+      }
+    } 
+  }
 }
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+input{
+  background-color: transparent;
+  color:  inherit;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+.home-page{
+  flex-grow: 1;
+  /* border: solid 2px rgba(255, 255, 255, 0.112); */
+  border-radius: 100px;
+  margin: 10px;
+  min-height: 190vh;
+  form{
+    border: solid 1px rgba(255, 255, 255, 0.112);
+    overflow: hidden;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    margin:20px auto;
+    width: 50%;
+    min-width: 300px;
+    input{
+      flex-grow: 1;
+      background-color: transparent;
+      margin:0px 10px;
+      border: none;
+    }
+    button{
+      background-color:  var(--back);
+      color: var(--color);
+      height: 40px;
+      border: none;
+      cursor: pointer;
+      &:hover{
+        background-color: var(--color);
+        color: var(--back2);
+      }
+    }
+  }
+  .key-words{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px;
+    button{
+      background-color: var(--back);
+      color: var(--color);
+      padding: 10px;
+      border-radius: 100px;
+      cursor: pointer;
+      border: none;
+      font-size:120%;
+        font-weight: 900;
+      &:hover{
+        background-color: var(--color);
+        color: var(--back2);
+        box-shadow: 0px 0px 100px var(--color);
+      }
+    }
+  }
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, .5fr));
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    .card{
+      border-radius: 10px;
+      overflow: hidden;
+      position: sticky;
+      top: 0px;
+      img{
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      a,button{
+        position: absolute;
+        border: none;
+        background-color: transparent;
+        color: var(--color);
+        font-size: 150%;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        border-radius: 100px;
+        padding: 10px;
+        &.fav{
+          top: 10px;
+          right: 10px;
+        }
+        &.dowenload{
+          bottom: 10px;
+          right: 10px;
+        }
+        &:hover{
+          color: var(--back2);
+          background-color:  var(--color);
+        }
+      }
+    }
+  }
+  .obs{
+    border: solid 1px rgba(255, 255, 255, 0.3);
+    width: 0px;
+    animation-name:obs ;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+  }
 }
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@keyframes obs {
+  0%{
+    width: 0px;
+  }
+  50%{
+    width: 100px;
   }
 }
