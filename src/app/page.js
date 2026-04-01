@@ -1,21 +1,63 @@
 'use client'
-import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import {  useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
   const acssesKey="Pw59IL4IbTpf7WOFTvyLfYsCe6XuUO2iG2o3PuC3gGs";
+  const keywords = [
+  "nature",
+  "animals",
+  "space",
+  "cars",
+  "anime",
+  "city",
+  "sea",
+  "mountains",
+  "abstract",
+  "technology",
+  "people",
+  "food",
+  "travel",
+  "sky",
+  "forest",
+  "ocean",
+  "sunset",
+  "night",
+  "architecture",
+  "gaming",
+  "flowers",
+  "desert",
+  "winter",
+  "minimal"
+  ];
   const [wallpapers, setWallpapers] = useState([]);
   const [page,setPage] = useState(1);
-  const [randomMood,setRandomeMood]=useState(true)
+  const [search,setSearch]=useState('');
+  const [count,setCount]=useState(20);
   const router = useRouter();
-  const obsRef = useRef(null);
   const getWallpapers =()=>{
-    fetch(`https://api.unsplash.com/photos/random?count=60&client_id=${acssesKey}`)
-    .then(res=>res.json())
-    .then(data=>setWallpapers(prev=>[...prev,...data]))
-    .catch(err=>{console.log(err)})
+    if(search==''){
+      fetch(`https://api.unsplash.com/photos/random?count=${count}&client_id=${acssesKey}`)
+      .then(res=>res.json())
+      .then(data=>{setWallpapers(prev=>[...prev,...data]);setPage(prev=>prev+1)})
+      .catch(err=>{console.log(err)})
+    }else{
+      fetch(`https://api.unsplash.com/search/photos?query=${search}&page=${page}&per_page=${count}&client_id=${acssesKey}`)
+      .then(res=>res.json())
+      .then(data=>{setWallpapers(prev=>[...prev,...data.results]);setPage(prev=>prev+1)})
+      .catch(err=>{console.log(err)})
+    }
+  }
+  const refresh=()=>{
+    setWallpapers([]);
+    setPage(1)
+  }
+  useEffect(()=>{
+    refresh();
+    getWallpapers();
+  },[search])
+  const bagination=() => {
+    getWallpapers()
   }
   const HandeDowenlood=async (item) => {
     try {
@@ -45,54 +87,38 @@ export default function Home() {
       window.open(item.links.download + "?force=true", "_blank");
     }
   }
-  useEffect (()=>{
-    const observer = new IntersectionObserver((entries)=>{
-      if(entries[0].isIntersecting){
-        getWallpapers()
-      }
-    });
-    if(obsRef.current){
-      observer.observe(obsRef.current)
-    }
-    return()=>{
-      if(obsRef.current){
-        observer.unobserve(obsRef.current)}
-      }
-  },[])
   return <>
   <div className="home-page">
     <form>
-      <input type="text" placeholder="search for wallpapers"/>
-      <button>search</button>
+      <input value={search} onChange={(e)=>{setSearch(e.target.value)}} type="text" placeholder="search for wallpapers"/>
+      <button>
+        <span className="material-symbols-rounded">
+          search
+        </span>
+      </button>
     </form>
     <div className="key-words">
-      <button>nature</button>
-      <button>animals</button>
-      <button>space</button>
-      <button>cars</button>
-      <button>anime</button>
-      <button>city</button>
-      <button>sea</button>
-      <button>mountains</button>
-      <button>abstract</button>
-      <button>technology</button>
-      <button>people</button>
-      <button>food</button>
+      {keywords.map((item,i)=><button className="glass-shadow" key={i} onClick={()=>(setSearch(item))}>{item}</button>)}
     </div>
     <div className="grid">
       {wallpapers.map((item,i)=>{
         return<div key={i} className="card" >
           <img onClick={() => router.push(`/ImageDital/${item.id}`)}src={item.urls.small} alt={item.alt_description}/>
           <button className="fav">
-            <span >★</span>
+            <span className="material-symbols-rounded">
+                asterisk
+            </span>
           </button>
           <button onClick={()=>HandeDowenlood(item)} className="dowenload">
-            <span >↓</span>
+            <span className="material-symbols-rounded">
+                download
+            </span>
           </button>
       </div>})}
     </div>
-    <div ref={obsRef} className="obs">
-    </div>
+    <button className="more-btn" onClick={bagination}>
+      more results
+    </button>
   </div>
   </>;
 }

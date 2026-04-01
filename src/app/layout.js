@@ -3,6 +3,7 @@ import "./globals.css";
 import Fav from "./components/fav";
 import Link from "next/link";
 import Aside from "./components/Aside";
+import Nav from "./components/Nav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,16 +23,18 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+      </head>
       <body>
         <div className="back"> </div>
+        <Nav/>
         <div className="main">
-          <Aside/>
            {children}
         </div>
-        <Fav/>
         <svg style={{ display: "none" }}>
           <filter id="glass-distortion">
-            <feTurbulence type="fractalNoise" baseFrequency="0.007 0.007" numOctaves="1" seed="5" result="turbulence" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.1 0.01" numOctaves="1" seed="5" result="turbulence" />
             <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
             <feDisplacementMap in="SourceGraphic" in2="softMap" scale="250" />
           </filter>

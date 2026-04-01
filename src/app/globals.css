@@ -30,31 +30,32 @@ body{
   width: 100%;
   height: 100%;
   background-image: url("/evie-s-kBzQNk9AgOg-unsplash.jpg");
-  filter: blur(375px)  hue-rotate(170deg);
-  background-size:cover;
+  filter: blur(45px)  hue-rotate(170deg);
+  background-size:100%;
 }
-.favorite-wallpapers{
-  border-radius: 100px 100px 0px 0px ;
-  border-bottom: none;
-  position: fixed;
-  z-index: 1;
-  width: 70%;
-  height: 50vh;
-  height: 40px;
-  bottom: 0px;
-  left: 50%;
-  transform: translateX(-50%);
-  transition: .3s;
-  background-color:var(--back);
-    backdrop-filter:url(#glass-distortion) blur(4px);
-    box-shadow: 10px 10px 40px rgba(255, 255, 255, 0.241),-10px -10px 30px rgba(0, 0, 0, 0.233);
-    border: solid 1px rgba(255, 255, 255, 0.305);
-  &:hover{
-    height: 400px;
+nav{
+  border-radius: 100px;
+  padding: 20px;
+  width: 50%;
+  min-width: 300px;
+  background-color: var(--back);
+  margin: 20px auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  backdrop-filter: url(#glass-distortion) blur(5px);
+  border: solid 1px rgba(255, 255, 255, 0.127);
+  position: sticky ;
+  top: 20px;
+  z-index: 3;
+  a{font-weight: 900;margin-left: 10px;letter-spacing: 3px;}
+  box-shadow: 10px 10px 40px black , -10px -10px 40px rgba(255, 255, 255, 0.172),inset 10px 10px 10px rgba(255, 255, 255, 0.065);
+  .logo{
+    font-size: 140%;
   }
 }
 .main{
-  display: flex;
   gap: 10px;
   aside{
     border: dotted 1px rgba(255, 255, 255, 0.433);
@@ -139,7 +140,7 @@ input{
   }
   .grid{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, .5fr));
+    grid-template-columns: repeat(auto-fit, minmax(270px, .5fr));
     justify-content: center;
     gap: 30px;
     padding: 30px;
@@ -179,19 +180,290 @@ input{
       }
     }
   }
-  .obs{
-    border: solid 1px rgba(255, 255, 255, 0.3);
-    width: 0px;
-    animation-name:obs ;
-    animation-duration: 1s;
-    animation-iteration-count: infinite;
+  .more-btn{
+    margin: 0px auto;
+    display: block;
+    padding: 10px;
+    font-size: 120%;
+    color:  var(--color);
+    background-color: transparent;
+    border:solid 1px ;
+    border-radius: 10px;
+    cursor: pointer;
+    &:hover{
+      background-color: var(--color);
+      color: var(--back2);
+      box-shadow: 0px 0px 100px var(--color);
+    }
   }
 }
-@keyframes obs {
-  0%{
-    width: 0px;
+.wallpaper-page{
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-grow: 1;
+  .mainn{
+    padding: 10px;
+    min-width: 250px;
+    max-width: 1300px;
+    img{
+      border-radius: 9px;
+      box-shadow: 0px 0px 100px rgba(0, 0, 0, 0.896);
+      max-height: 90vh;
+      max-width: 100%;
+      display: block;
+      margin: 10px auto;
+    }
+    .info{
+      display: flex;
+      gap: 10px;
+      div{
+        padding: 10px;
+        border: solid 1px rgba(255, 255, 255, 0.142) ;
+        background-color: var(--back);
+        border-radius: 10px
+      }
+    }
+    .related{
+      margin: 30px 0px ;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      .card{
+        border-radius: 10px;
+        width: 500px;
+        max-width: 100%;
+        aspect-ratio: 1.5/1;
+        padding: 10px;
+        display: grid ;
+        grid-template-columns: 1fr 1fr 2fr;
+        grid-template-rows: 1fr 1fr .5fr;
+        gap: 10px;
+        font-size: 170%;
+        border: solid 1px gray;
+        position: relative;
+        overflow: hidden;
+        .bback{
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          backdrop-filter: blur(10px) url(#glass-distortion);
+          z-index: 1;
+        }
+        &:hover{
+          background-color: var(--color);
+          color: var(--back2);
+          border: none;
+          box-shadow: 0px 0px 100px var(--color);
+        }
+        .img{
+          border-radius:10px ;
+          background-color: rgba(255, 255, 255, 0.1);
+          background-size: cover;
+          animation-name:collection ;
+          animation-duration: 15s;
+          animation-iteration-count: infinite;
+          position: relative;
+          z-index: 2;
+        }
+        .title{
+          grid-column: 2/4;
+          font-weight: 900;
+          letter-spacing: 3px;
+          font-size: 130%;
+          position: relative;
+          z-index: 2;
+        }
+        .true{
+          grid-column: 1/3;
+          grid-row: 1/3;
+          position: relative;
+          z-index: 2;
+        }
+      }
+    }
   }
+  h1{
+    backdrop-filter: blur(100px);
+    padding: 10px 20px ;
+    border-radius: 10px;
+    font-weight: 900; 
+  }
+  .side{
+      width: 250px;
+      height: fit-content;
+      min-height: 200px;
+      text-align: right;
+      h1{
+        margin: 10px;
+      }
+      .div{
+        background-color: var(--back);
+        backdrop-filter:url(#glass-distortion) ;
+        padding: 10px;
+        border-radius: 10px;
+        margin: 10px;
+      } 
+      .user{
+        .card{
+          display: flex;
+          align-items: center;
+          justify-content: end;
+          gap: 10px;
+          .image{
+            background-color: var(--back);
+            width: 50px;
+            height: 50px;
+            border-radius: 100px;
+          }
+        }
+      }
+      .tools{
+        .card{
+          display: flex;
+          div{
+            font-family: sans-serif;
+            border: solid 1px rgba(237, 233, 233, 0.096);
+            border-radius:10px ;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+          }
+          .key{
+            width: 140px;
+          }
+          .value{
+            flex-grow: 1;
+            background-color: var(--back);
+          }
+        }
+      }
+      .key-words{
+        padding: 10px;
+        span{
+          background-color: var(--back);
+          border-radius: 10px;
+          padding: 10px;
+          margin-left:5px;
+          margin-bottom: 10px;
+          display: inline-block;
+          font-weight: 900;
+          border: solid 1px;
+        }
+      }
+      .dowenload{
+        text-align:center;
+        padding: 10px;
+        cursor: pointer;
+        &:hover{
+          background-color: var(--color);
+          color: var(--back2);
+          box-shadow: 0px 0px 100px var(--color);
+        }
+      }
+  }
+}
+@keyframes collection {
   50%{
-    width: 100px;
+    background-position: 100% 100%;
   }
+}
+.glass-shadow{
+  backdrop-filter: url(#glass-distortion) ;
+  box-shadow: -10px -10px 10px rgba(255, 255, 255, 0.065),10px 10px 10px rgba(0, 0, 0, 0.205);
+}
+.collection-page{
+  display: flex;
+  padding: 10px;
+  gap: 10px;
+  .mmain{
+    flex-grow: 1;
+    .photos{
+      margin: 10px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      gap: 10px;
+      .img{
+        position: relative;
+        z-index: 1;
+        img{
+          width: 100%;
+          display: block;
+          border-radius: 10px;
+        }
+        button{
+          z-index: 2;
+          cursor: pointer;
+          &:hover{
+            font-size: 300%;
+            background-color: var(--color);
+            color:  var(--back2);
+            box-shadow: 0px 0px 100px var(--color);
+          }
+        }
+        .download{
+          background-color: transparent;
+          position: absolute;
+          top: 0px;
+          right: 0px;
+          padding: 10px;
+          border-bottom-left-radius:10px ;
+          background-color: var(--back2);
+          color:  var(--color);
+          border: none;
+          font-size: 200%;
+        }
+        .fav{
+          background-color: transparent;
+          position: absolute;
+          top: 0px;
+          left: 0px;
+          padding: 10px;
+          border-bottom-right-radius:10px ;
+          background-color: var(--back2);
+          color:  var(--color);
+          border: none;
+        }
+      }
+    }
+  }
+  .user{
+
+    width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 10px;
+    flex-direction: column;
+    height: fit-content;
+    background-color: var(--back);
+    backdrop-filter: url(#glass-distortion) ;
+    border-radius: 10px;
+    h1{
+      padding: 10px;
+      background-color: var(--back);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    img{
+      width: 130px;
+      border-radius: 1000px;
+      aspect-ratio: 1/1;
+      border: solid 1px;
+    }
+  }
+}
+img{
+  padding: 10px;
+  background-color: transparent;
+  backdrop-filter:  url(#glass-distortion) blur(2px);
+  border: solid rgba(255, 255, 255, 0.12)1px;
+
 }
