@@ -1,20 +1,32 @@
 'use client'
 
+import { addToFav } from "@/app/redux/featurse/favSlice";
 import Link from "next/link";
 import { use,useEffect,useState } from "react"
+import { useDispatch } from "react-redux";
 
 export default function ImageDital({params}) {
     const {id}=use(params)
     const acssesKey="Pw59IL4IbTpf7WOFTvyLfYsCe6XuUO2iG2o3PuC3gGs";
-    const count=20;
-    const [wallpaper,setWallpaper]=useState({})
-    
-        useEffect(()=>{
-            fetch(`https://api.unsplash.com/photos/${id}?client_id=${acssesKey}`).then(res=>res.json())
-            .then(data=>{console.log(JSON.stringify(data));setWallpaper(data)})
-            .catch(err=>{console.log(err)})
-        },[])
-     const HandeDowenlood=async () => {
+    const count=6;
+    const [wallpaper,setWallpaper]=useState({});
+    const [relatedSearch,setRelatedSaerch]=useState([]);
+    function getralatedSearch(keyword){
+        console.log(keyword+"------")
+        fetch(`https://api.unsplash.com/search/photos?query=${keyword}&per_page=${count}&client_id=${acssesKey}`).then(res=>res.json())
+        .then(res=>{setRelatedSaerch(res.results);console.log(res)})
+        .catch(er=>console.error(er))
+    }
+    useEffect(()=>{
+        fetch(`https://api.unsplash.com/photos/${id}?client_id=${acssesKey}`).then(res=>res.json())
+        .then(data=>{
+            setWallpaper(data);
+            const tage=data.tags[Math.floor(Math.random()*(data.tags.length-1))].title
+            getralatedSearch(tage);
+            document.getElementsByClassName('back')[0].style.backgroundImage=`url(${data?.urls?.small})`})
+        .catch(err=>{console.log(err)})
+    },[])
+    const HandeDowenlood=async () => {
         if(!wallpaper.links) return
         const item=wallpaper
         try {
@@ -44,10 +56,10 @@ export default function ImageDital({params}) {
         window.open(item.links.download + "?force=true", "_blank");
         }
     }
-    console.log(wallpaper)
+    const dispatch=useDispatch()
     return <div className="wallpaper-page">
         <div className="mainn">
-            <img alt={wallpaper.alt_description} style={{backgroundColor:wallpaper?.color}}  src={wallpaper?.urls?.full}/>
+            <img alt={wallpaper.alt_description} style={{backgroundColor:wallpaper?.color}}  src={wallpaper?.urls?.small}/>
             <h1>{wallpaper?.alt_description}</h1>
             <div className="info">
                 <div>
@@ -55,7 +67,7 @@ export default function ImageDital({params}) {
                         download
                     </span> {wallpaper?.downloads}
                 </div>
-                <div>
+                <div onClick={()=>{if(wallpaper.id){dispatch(addToFav(wallpaper))}}} style={{cursor:"pointer"}}>
                     <span className="material-symbols-rounded">
                         favorite
                     </span> {wallpaper?.likes}
@@ -64,7 +76,6 @@ export default function ImageDital({params}) {
             <div className="related">
                 {
                     wallpaper?.related_collections?.results?.map((item,i)=>{
-                        related_collections.results[0].preview_photos
                        
                         return <Link href={`../collectionDital/${item.id}`}  key={i} className="card">
                             <div className="bback"></div>
@@ -78,16 +89,30 @@ export default function ImageDital({params}) {
                     })
                 }
             </div>
+            <h1 style={{textAlign:"center"}}>
+                related images
+            </h1>
+            <div className="related-search">
+                {
+                    relatedSearch.map((item,i)=>{
+                        return <Link href={`/ImageDital/${item.id}`} key={i} style={{backgroundImage:`url(${item.urls.regular})`}} className="card">
+
+                        </Link>
+                    })
+                }
+            </div>
         </div>
         <div className="side">
+            <div className="dowenload div glass-shadow"  onClick={HandeDowenlood}>
+                <span className="material-symbols-rounded">
+                     download
+                </span>
+            </div>
             <div className="user div">
                 <h1>Made by</h1>
                 <div className="card">
-                    <div>
-                        <div className="name">{wallpaper?.user?.name}</div>
-                        <div className="">{wallpaper?.user?.username}</div>
-                    </div>
-                    <div className="image"></div>
+                    {wallpaper?.user?.name}
+                    <div className="image" style={{backgroundImage:`url(${wallpaper?.user?.profile_image?.medium})`}}></div>
                 </div>
             </div>
             <div className="tools div">
@@ -105,24 +130,12 @@ export default function ImageDital({params}) {
                 <h1>Key Words</h1>
                 {
                     wallpaper?.tags?.map((item,i)=>{
-                        return <span key={i} >{item?.title}</span>
+                        return <span key={i} >{i}{item?.title}</span>
                     })
                 }
-            </div>
-            <div className="dowenload div glass-shadow"  onClick={HandeDowenlood}>
-                <span class="material-symbols-rounded">
-                     download
-                </span>
             </div>
         </div>
     </div>
 }
 
 
-
-
-        // useEffect(()=>{
-        //     fetch(`https://api.unsplash.com/photos/${id}?client_id=${acssesKey}`).then(res=>res.json())
-        //     .then(data=>{console.log(JSON.stringify(data));setWallpaper(data)})
-        //     .catch(err=>{console.log(err)})
-        // },[])

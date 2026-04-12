@@ -1,9 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Fav from "./components/fav";
-import Link from "next/link";
-import Aside from "./components/Aside";
 import Nav from "./components/Nav";
+import ReduxProvider from "./redux/reduxProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,13 +26,15 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <div className="back"> </div>
-        <Nav/>
-        <div className="main">
-           {children}
-        </div>
+        <ReduxProvider >
+          <Nav/>
+          <div className="main">
+            {children}
+          </div>
+        </ReduxProvider>
         <svg style={{ display: "none" }}>
           <filter id="glass-distortion">
-            <feTurbulence type="fractalNoise" baseFrequency="0.1 0.01" numOctaves="1" seed="5" result="turbulence" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.1 0.01" numOctaves="1" seed="199" result="turbulence" />
             <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
             <feDisplacementMap in="SourceGraphic" in2="softMap" scale="250" />
           </filter>

@@ -1,6 +1,8 @@
 'use client'
 import {  useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { addToFav } from "./redux/featurse/favSlice";
 
 export default function Home() {
   const acssesKey="Pw59IL4IbTpf7WOFTvyLfYsCe6XuUO2iG2o3PuC3gGs";
@@ -33,7 +35,8 @@ export default function Home() {
   const [wallpapers, setWallpapers] = useState([]);
   const [page,setPage] = useState(1);
   const [search,setSearch]=useState('');
-  const [count,setCount]=useState(20);
+  const [searchinputvalue,setSearchinputvalue]=useState('');
+  const [count,setCount]=useState(30);
   const router = useRouter();
   const getWallpapers =()=>{
     if(search==''){
@@ -61,7 +64,6 @@ export default function Home() {
   }
   const HandeDowenlood=async (item) => {
     try {
-      // الخطوة 1: تتبع التحميل (إلزامي من Unsplash) والحصول على الرابط الحقيقي
       const res = await fetch(`${item.links.download_location}&client_id=${acssesKey}`);
       const data = await res.json();
       const realDownloadUrl = data.url; // الرابط الحقيقي للصورة موجود هنا
@@ -87,10 +89,19 @@ export default function Home() {
       window.open(item.links.download + "?force=true", "_blank");
     }
   }
+  const dispatch=useDispatch()
+  const fnaddtoFav=(item)=>{
+    dispatch(addToFav(item))
+  }
+  useEffect(()=>{
+    if(localStorage.getItem("fav")){
+      JSON.parse(localStorage.getItem("fav")).map((item)=>{fnaddtoFav(item)})
+    }
+  },[dispatch])
   return <>
   <div className="home-page">
-    <form>
-      <input value={search} onChange={(e)=>{setSearch(e.target.value)}} type="text" placeholder="search for wallpapers"/>
+    <form onSubmit={(e)=>{e.preventDefault();setSearch(searchinputvalue)}}>
+      <input value={searchinputvalue} onChange={(e)=>{setSearchinputvalue(e.target.value)}} type="text" placeholder="search for wallpapers"/>
       <button>
         <span className="material-symbols-rounded">
           search
@@ -98,13 +109,13 @@ export default function Home() {
       </button>
     </form>
     <div className="key-words">
-      {keywords.map((item,i)=><button className="glass-shadow" key={i} onClick={()=>(setSearch(item))}>{item}</button>)}
+      {keywords.map((item,i)=><button  key={i} onClick={()=>(setSearch(item))}>{item}</button>)}
     </div>
     <div className="grid">
       {wallpapers.map((item,i)=>{
         return<div key={i} className="card" >
-          <img onClick={() => router.push(`/ImageDital/${item.id}`)}src={item.urls.small} alt={item.alt_description}/>
-          <button className="fav">
+          <img onClick={() => router.push(`/ImageDital/${item.id}`)} src={item.urls.small} alt={item.alt_description}/>
+          <button onClick={()=>{fnaddtoFav(item)}} className="fav">
             <span className="material-symbols-rounded">
                 asterisk
             </span>
